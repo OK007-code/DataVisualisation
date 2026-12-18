@@ -2,25 +2,53 @@ import streamlit as st
 import numpy as np
 import pandas as pd
 
-st.title('hi')
-st.number_input('Enter a number')
-st.text_input('Enter a text')
-st.button('Click me')
+st.title('Sales Data Explorer')
 
+# Data load karein
 df = pd.read_csv('sales_data.csv')
 
-# 1. Dataset ki Shape (Rows aur Columns ka count)
-st.subheader("Dataset Shape")
-st.write(f"Rows: {df.shape[0]}, Columns: {df.shape[1]}")
+# Selectbox options
+option = st.selectbox(
+    'Aap dataset mein kya dekhna chahte hain?',
+    (
+        'Full Dataset',
+        'Head (Top 5 Rows)',
+        'Tail (Bottom 5 Rows)',
+        'Shape',
+        'Column Names',
+        'Describe (Summary Stats)',
+        'Null Values'
+    )
+)
 
-# 2. Pehli 5 rows (Head)
-st.subheader("Dataset Head (Top 5 Rows)")
-st.dataframe(df.head())
+# Selection ke hisaab se output dikhana
+if option == 'Full Dataset':
+    st.subheader('Full Dataset')
+    st.dataframe(df)
 
-# 3. Columns ke naam
-st.subheader("Column Names")
-st.write(list(df.columns))
+elif option == 'Head (Top 5 Rows)':
+    st.subheader('Top 5 Rows (Head)')
+    st.dataframe(df.head())
 
-# 4. Pura Dataset
-st.subheader("Full Dataset")
-st.dataframe(df)
+elif option == 'Tail (Bottom 5 Rows)':
+    st.subheader('Bottom 5 Rows (Tail)')
+    st.dataframe(df.tail())
+
+elif option == 'Shape':
+    st.subheader('Dataset Shape')
+    st.write(f"Total Rows: **{df.shape[0]}**")
+    st.write(f"Total Columns: **{df.shape[1]}**")
+
+elif option == 'Column Names':
+    st.subheader('Column Names')
+    st.write(list(df.columns))
+
+elif option == 'Describe (Summary Stats)':
+    st.subheader('Statistical Summary (Describe)')
+    st.dataframe(df.describe())
+
+elif option == 'Null Values':
+    st.subheader('Null Values Count')
+    null_df = df.isnull().sum().reset_index()
+    null_df.columns = ['Column Name', 'Missing Values']
+    st.dataframe(null_df)
