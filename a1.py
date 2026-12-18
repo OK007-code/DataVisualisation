@@ -9,7 +9,7 @@ df = pd.read_csv('sales_data.csv')
 
 # Selectbox options
 option = st.selectbox(
-    'Aap dataset mein kya dekhna chahte hain?',
+    'Select to view the dataset and its properties',
     (
         'Full Dataset',
         'Head (Top 5 Rows)',
